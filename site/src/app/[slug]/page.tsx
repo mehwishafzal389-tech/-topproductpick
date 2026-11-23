@@ -25,7 +25,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const hub = getProductHub(slug);
   if (hub) {
     const p = hub.product;
-    return buildMetadata({ slug, title: `${p.name}: Pros, Cons and Who It Suits`, description: `${p.blurb ? `${p.blurb} ` : ""}Strengths, limitations and where the ${p.name} ranks in our lists.` });
+    return buildMetadata({
+      slug,
+      title: `${p.name} Review (2026): Specs, Pros & Verdict`,
+      description: `In-depth ${p.name} review (2026). Compare verified manufacturer specs, pros, cons, and real owner reports to see who this ${p.brand} model suits best.`,
+    });
   }
   return {};
 }

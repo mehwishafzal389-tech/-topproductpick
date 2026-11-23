@@ -2,8 +2,8 @@ import { getPagesByCategory, TYPE_LABEL } from "@/lib/content";
 import { guidePick, topOf } from "@/lib/toppicks";
 import type { Page, PageType } from "@/lib/types";
 import { GuideCardsGrid, TopPicksGrid } from "../TopPicks";
-import { Sections } from "../ui";
-import { ArticleHeader, PageCard } from "./shared";
+import { JsonLd, Sections } from "../ui";
+import { ArticleHeader, articleSchema, PageCard } from "./shared";
 
 const ORDER: PageType[] = ["roundup", "review", "comparison", "buying-guide", "howto", "troubleshoot"];
 const HEADINGS: Partial<Record<PageType, string>> = {
@@ -54,6 +54,33 @@ function SectionCards({ type, pages }: { type: PageType; pages: Page[] }) {
 
 export function CategoryTemplate({ page }: { page: Page }) {
   const children = getPagesByCategory(page.slug);
+  const catTitle = page.h1.replace(/\s*\(\d{4}\).*$/, "").replace(/^(Best)\s+/i, "");
+
+  const faqs = [
+    {
+      q: `How do we select and rank the best ${catTitle} products?`,
+      a: `Our editorial research desk evaluates every ${catTitle} based on manufacturer technical documentation, independent performance benchmarks, and real-world owner experiences. We never accept payment or sponsored product placements.`,
+    },
+    {
+      q: `What should I consider first when shopping for ${catTitle}?`,
+      a: `Focus first on matching core specifications to your personal space, workload, and usage frequency. Build materials, ease of maintenance, and reliable warranty support are key indicators of long-term satisfaction.`,
+    },
+    {
+      q: `Where can I find in-depth comparisons and individual reviews?`,
+      a: `Browse our curated buying guides and individual review pages above. Each guide features verified technical specifications, strengths, limitations, and direct links to check current pricing on Amazon.`,
+    },
+  ];
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
   return (
     <div className="container">
       <div className="narrow">
@@ -71,6 +98,24 @@ export function CategoryTemplate({ page }: { page: Page }) {
       })}
       <div className="narrow">
         <Sections sections={page.data.sections} />
+
+        <section className="product-detail-section" style={{ borderTop: "2px solid var(--line)", marginTop: "40px" }}>
+          <h2>Frequently Asked Questions: {catTitle}</h2>
+          <div className="faq">
+            {faqs.map((f, i) => (
+              <details key={i}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <p className="small" style={{ marginTop: "28px", color: "var(--ink-3)" }}>
+          TopProductPick publishes independent buying research compiled from manufacturer manuals, verified technical specifications, and thousands of real owner reports. We never accept payment for product rankings.
+        </p>
+
+        <JsonLd data={[articleSchema(page), faqSchema]} />
       </div>
     </div>
   );

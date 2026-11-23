@@ -937,6 +937,122 @@ a.card:hover { border-color: var(--brand); transform: translateY(-2px); color: v
 .dept-head:hover h3 { color: var(--brand-ink); text-decoration: underline; }
 .dept-head h3 { margin: 0; font-size: 1.15rem; }
 .dept-card > p { color: var(--ink-2); font-size: 0.95rem; margin: 12px 0 8px; }
+
+/* Top Picks Podium & Editorial Enhancements */
+.podium-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 20px 0 32px;
+}
+.podium-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  position: relative;
+}
+.podium-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: var(--brand);
+}
+.podium-card-top {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand-tint) 40%, var(--surface));
+}
+.podium-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.podium-card-top .podium-badge { color: var(--brand-ink); }
+.podium-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.podium-bestfor {
+  font-size: 0.88rem;
+  color: var(--ink-2);
+  margin: 0 0 14px;
+  flex: 1;
+}
+.podium-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--brand);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.podium-link:hover {
+  text-decoration: underline;
+}
+
+/* Buyer's Guide 4-Pillar Grid */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.guide-pillar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.guide-pillar h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.guide-pillar p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* Decision Matrix */
+.decision-box {
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+.decision-box h3 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+.decision-list {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+.decision-list li {
+  margin-bottom: 8px;
+}
+.decision-list li:last-child {
+  margin-bottom: 0;
+}
 .dept-card ul { list-style: none; padding: 10px 0 0; margin: auto 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px; }
 .pill, .dept-card ul a { display: inline-block; font-size: 0.85rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); text-decoration: none; }
 .pill:hover, .dept-card ul a:hover { background: var(--brand-tint); color: var(--brand-ink); }

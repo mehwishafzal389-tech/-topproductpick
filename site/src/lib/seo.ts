@@ -3,8 +3,8 @@ import overrides from "@/data/seo-overrides.json";
 import { canonicalSlug } from "./canonical";
 import { absoluteUrl, siteConfig } from "./site";
 
-const MAX_TITLE = 60;
-const MAX_DESC = 155;
+const MAX_TITLE = 70;
+const MAX_DESC = 160;
 
 function clip(s: string, max: number) {
   if (s.length <= max) return s;
@@ -15,8 +15,10 @@ function clip(s: string, max: number) {
 export function pageTitle(slug: string, fallback: string) {
   const o = (overrides as Record<string, { title?: string }>)[slug];
   const t = o?.title ?? fallback;
+  if (t.includes(siteConfig.name)) return t.length <= MAX_TITLE ? t : clip(t, MAX_TITLE);
   const withBrand = `${t} | ${siteConfig.name}`;
-  return withBrand.length <= MAX_TITLE ? withBrand : clip(t, MAX_TITLE);
+  if (withBrand.length <= MAX_TITLE) return withBrand;
+  return t.length <= MAX_TITLE ? t : clip(t, MAX_TITLE);
 }
 
 export function pageDescription(slug: string, fallback: string) {
