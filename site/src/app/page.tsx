@@ -5,7 +5,12 @@ import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import { getTopPicks, guidePick, pickKey, topOf } from "@/lib/toppicks";
 
-export const metadata = buildMetadata({ slug: "", title: "Best Product Picks and Buying Guides", description: siteConfig.description, type: "website" });
+export const metadata = buildMetadata({
+  slug: "",
+  title: "TopProductPick: Best Product Picks, Reviews & Buying Guides (2026)",
+  description: siteConfig.description,
+  type: "website",
+});
 
 export default function Home() {
   const pages = getAllPages();
@@ -47,12 +52,12 @@ export default function Home() {
           {/* Left Column */}
           <div className="hero-editorial-content">
             <h1 className="hero-editorial-title">
-              Every product,<br />
+              Top Products,<br />
               honestly<br />
               researched.
             </h1>
             <p className="hero-editorial-lead">
-              True Picks Daily reads the manuals, the specs and thousands of owner reports — across kitchen, tech, home, outdoors and every category worth buying in — so you can skip the guesswork and buy with confidence.
+              TopProductPick evaluates verified technical specifications, independent reviews, and thousands of real owner experiences — across kitchen, tech, home, outdoors and everyday essentials — so you can make the best choices with confidence.
             </p>
 
             <form className="hero-editorial-search" action="/search" role="search">

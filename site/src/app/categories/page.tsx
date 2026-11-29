@@ -3,7 +3,13 @@ import { Breadcrumbs } from "@/components/ui";
 import { departments, getCategoriesByDepartment } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 
-export const metadata = buildMetadata({ slug: "categories", title: "All Categories", description: "Browse every product category we research, from kitchen appliances to earbuds, toothbrushes and outdoor gear.", type: "website" });
+export const metadata = buildMetadata({
+  slug: "categories",
+  title: "All Product Categories & Best Picks (2026) | TopProductPick",
+  description:
+    "Explore all product categories, top-rated buying guides, in-depth reviews, and verified recommendations researched by TopProductPick.",
+  type: "website",
+});
 
 export default function CategoriesPage() {
   return (
