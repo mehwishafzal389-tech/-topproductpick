@@ -1,12 +1,12 @@
 [
   {
     "slug": "",
-    "updatedAt": "2026-11-29",
+    "updatedAt": "2026-12-18",
     "priority": 1
   },
   {
     "slug": "categories",
-    "updatedAt": "2026-11-29",
+    "updatedAt": "2026-12-18",
     "priority": 0.6
   },
   {
@@ -33,6 +33,11 @@
     "slug": "air-purifiers",
     "updatedAt": "2026-11-23",
     "priority": 0.9
+  },
+  {
+    "slug": "amazon-trending-products",
+    "updatedAt": "2026-12-18",
+    "priority": 0.8
   },
   {
     "slug": "baby-and-kids",
@@ -2910,6 +2915,11 @@
     "priority": 0.8
   },
   {
+    "slug": "best-tiktok-amazon-finds",
+    "updatedAt": "2026-12-18",
+    "priority": 0.8
+  },
+  {
     "slug": "best-tire-inflators",
     "updatedAt": "2026-11-23",
     "priority": 0.9
@@ -3097,6 +3107,11 @@
   {
     "slug": "best-vertical-mice",
     "updatedAt": "2026-11-29",
+    "priority": 0.8
+  },
+  {
+    "slug": "best-viral-kitchen-gadgets",
+    "updatedAt": "2026-12-18",
     "priority": 0.8
   },
   {
