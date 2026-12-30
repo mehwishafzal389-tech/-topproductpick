@@ -1,4 +1,5 @@
 // Builds one product hub page per product from every list on the site.
+import { PAGE_REDIRECTS } from "./canonical";
 import { getAllPages, getAllSlugs } from "./content";
 import { slugify } from "./slug";
 import type { Product, ProductHub } from "./types";
@@ -39,6 +40,7 @@ function build() {
   }
 
   const used = new Set(pageSlugs);
+  const live: ProductHub[] = [];
   for (const [k, hub] of map) {
     const base = slugify(hub.product.name);
     const reviewSlug = reviews.get(k);
@@ -48,11 +50,16 @@ function build() {
     // Two different products can share a name (e.g. color variants): add the ASIN.
     if (used.has(slug)) slug = `${base}-${k.toLowerCase()}`;
     hub.reviewSlug = reviewSlug;
-    hub.slug = slug;
     used.add(slug);
+    // Consolidated duplicate (see canonical.ts + public/_redirects): the
+    // loser hub is not generated or listed in the sitemap, and internal
+    // links to this product resolve to the surviving review slug.
+    const redirectTo = PAGE_REDIRECTS[slug];
+    hub.slug = redirectTo ?? slug;
+    if (!redirectTo) live.push(hub);
   }
 
-  hubs = [...map.values()];
+  hubs = live;
   byKey = map;
   bySlug = new Map(hubs.map((h) => [h.slug, h]));
 }

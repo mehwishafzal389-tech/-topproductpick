@@ -12,12 +12,45 @@ export function getAllSlugs(): string[] {
   return (manifest as { slugs: string[] }).slugs;
 }
 
+// Template title/meta cleanup (2026-12-30 SEO audit). Page JSON keeps the
+// raw copy; these fixes apply at read time so every template, metadata and
+// schema consumer sees the cleaned text.
+function cleanTitle(s: string): string {
+  return s
+    .replace(/\(2026\)\s*\(2026\)/g, "(2026)") // "… (2026) (2026): …"
+    .replace(/\b2026\s+(\(2026\b)/g, "$1") // "Best Webcams 2026 (2026 Buyer's Guide)"
+    .replace(/\s+(?:in|of)\s+(\(2026\))/g, " $1"); // "… Knives in (2026): …"
+}
+
+function cleanMeta(s: string): string {
+  // No ratings are published anywhere on the site, so "top-rated" in
+  // templated meta descriptions is an unsubstantiated claim. Drop it.
+  const cleaned = cleanTitle(s).replace(/\btop[- ]rated\s+/gi, "").replace(/\s{2,}/g, " ").trim();
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+}
+
 export function getPage(slug: string): Page | null {
   if (cache.has(slug)) return cache.get(slug)!;
   const file = path.join(PAGES_DIR, `${slug}.json`);
   if (!fs.existsSync(file)) return null;
   const page = JSON.parse(fs.readFileSync(file, "utf8")) as Page;
   page.slug = slug;
+  page.title = cleanTitle(page.title);
+  page.h1 = cleanTitle(page.h1);
+  page.metaDescription = cleanMeta(page.metaDescription);
+  // Hub de-cannibalisation: a category hub whose slug has a matching
+  // "best-<slug>" roundup guide must not also target "Best X (2026)…".
+  // Retitle the hub to hub intent; the guide keeps the head term. Hubs
+  // with no matching guide (incl. "best-*" category slugs, which are the
+  // only target page) keep their existing title.
+  if (page.type === "category" && !slug.startsWith("best-") && getAllSlugs().includes(`best-${slug}`)) {
+    const catTitle = (categoriesData as CategoryMeta[]).find((c) => c.slug === slug)?.title;
+    if (catTitle) {
+      page.title = `${catTitle} Guides, Reviews & Comparisons`;
+      page.h1 = page.title;
+      page.metaDescription = `Browse ${catTitle.toLowerCase()} buying guides, reviews and comparisons from TopProductPick, with verified specs, strengths, limitations and owner reports.`;
+    }
+  }
   cache.set(slug, page);
   return page;
 }
