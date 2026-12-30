@@ -7,7 +7,7 @@ export const metadata = buildMetadata({
   slug: "categories",
   title: "All Product Categories & Best Picks (2026) | TopProductPick",
   description:
-    "Explore all product categories, top-rated buying guides, in-depth reviews, and verified recommendations researched by TopProductPick.",
+    "Explore all product categories, buying guides, in-depth reviews, and comparisons researched by TopProductPick.",
   type: "website",
 });
 
