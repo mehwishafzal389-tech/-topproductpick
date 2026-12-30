@@ -54,7 +54,10 @@ function SectionCards({ type, pages }: { type: PageType; pages: Page[] }) {
 
 export function CategoryTemplate({ page }: { page: Page }) {
   const children = getPagesByCategory(page.slug);
-  const catTitle = page.h1.replace(/\s*\(\d{4}\).*$/, "").replace(/^(Best)\s+/i, "");
+  const catTitle = page.h1
+    .replace(/\s+Guides, Reviews & Comparisons$/, "")
+    .replace(/\s*\(\d{4}\).*$/, "")
+    .replace(/^(Best)\s+/i, "");
 
   const faqs = [
     {

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { hubSlugFor } from "@/lib/products";
-import { amazonUrl } from "@/lib/affiliate";
+import { absoluteUrl } from "@/lib/site";
 import { slugify } from "@/lib/slug";
 import type { Page, Product } from "@/lib/types";
 import { Disclosure, JsonLd, ProductCard, Sections } from "../ui";
@@ -42,7 +42,10 @@ export function RoundupTemplate({ page }: { page: Page }) {
       "@type": "ListItem",
       position: i + 1,
       name: p.name,
-      url: amazonUrl(p),
+      // Internal review/hub URL, not Amazon: keeps the structured-data
+      // signal on-site (hubSlugFor resolves duplicate products to the
+      // surviving review slug).
+      url: absoluteUrl(`/${hubSlugFor(p) ?? page.slug}`),
     })),
   };
 

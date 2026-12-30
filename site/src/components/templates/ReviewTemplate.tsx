@@ -1,25 +1,17 @@
 import Link from "next/link";
 import { hubSlugFor } from "@/lib/products";
-import { absoluteUrl, siteConfig } from "@/lib/site";
 import type { Page } from "@/lib/types";
 import { AmazonButton, Disclosure, Faqs, JsonLd, ProCon, ProductImage, Sections } from "../ui";
-import { ArticleHeader, Related } from "./shared";
+import { ArticleHeader, articleSchema, Related } from "./shared";
 
 export function ReviewTemplate({ page }: { page: Page }) {
   const product = page.data.product!;
   const hub = hubSlugFor(product);
-  // Review schema WITHOUT any rating: we never publish scores we did not measure.
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Review",
-    name: page.h1,
-    reviewBody: page.data.verdict,
-    datePublished: page.updatedAt,
-    url: absoluteUrl(`/${page.slug}`),
-    author: { "@type": "Organization", name: siteConfig.author.name },
-    publisher: { "@id": `${siteConfig.url}/#organization` },
-    itemReviewed: { "@type": "Product", name: product.name, brand: { "@type": "Brand", name: product.brand } },
-  };
+  // No Review/Product JSON-LD: we publish no rating of our own, so Review
+  // markup is ineligible for product snippets (GSC flagged it). Article
+  // (same pattern as guides) + FAQPage (<Faqs>) + BreadcrumbList
+  // (<Breadcrumbs>) describe this page honestly.
+  const schema = articleSchema(page);
 
   return (
     <article className="container narrow">
@@ -40,7 +32,7 @@ export function ReviewTemplate({ page }: { page: Page }) {
         <ProCon product={product} />
         <div className="product-actions">
           <AmazonButton product={product} />
-          {hub && <Link className="btn btn-ghost" href={`/${hub}`}>Where it ranks</Link>}
+          {hub && hub !== page.slug && <Link className="btn btn-ghost" href={`/${hub}`}>Where it ranks</Link>}
         </div>
       </div>
 

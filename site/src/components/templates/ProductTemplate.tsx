@@ -2,7 +2,7 @@ import Link from "next/link";
 import { departmentOf, getPage } from "@/lib/content";
 import type { ProductHub } from "@/lib/types";
 import { AmazonButton, Breadcrumbs, Disclosure, JsonLd, ProCon, ProductImage } from "../ui";
-import { amazonUrl } from "@/lib/affiliate";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 
 export function ProductTemplate({ hub }: { hub: ProductHub }) {
   const { product } = hub;
@@ -15,19 +15,24 @@ export function ProductTemplate({ hub }: { hub: ProductHub }) {
     { name: product.name },
   ];
 
-  const productSchema = {
+  // No Product/Offer JSON-LD: we publish no price or rating of our own, so
+  // Product/Offer markup is invalid for product snippets / merchant listings
+  // (GSC flagged it). Article + FAQPage + BreadcrumbList (in <Breadcrumbs>)
+  // describe this page honestly. Do not re-add prices/ratings to schema.
+  const displayName = product.name.toLowerCase().startsWith(product.brand.toLowerCase())
+    ? product.name
+    : `${product.brand} ${product.name}`;
+  const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    brand: { "@type": "Brand", name: product.brand },
-    description: product.blurb || `${product.brand} ${product.name} detailed product overview, technical specifications, strengths, and limitations.`,
-    ...(product.asin ? { sku: product.asin, mpn: product.asin } : {}),
-    offers: {
-      "@type": "Offer",
-      url: amazonUrl(product),
-      priceCurrency: "USD",
-      availability: "https://schema.org/InStock",
-    },
+    "@type": "Article",
+    headline: `${product.name} Review`,
+    description:
+      product.blurb ||
+      `${displayName} detailed product overview, technical specifications, strengths, and limitations.`,
+    ...(firstList ? { dateModified: firstList.updatedAt } : {}),
+    mainEntityOfPage: absoluteUrl(`/${hub.slug}`),
+    author: { "@type": "Organization", name: siteConfig.author.name, url: absoluteUrl("/about") },
+    publisher: { "@id": `${siteConfig.url}/#organization` },
   };
 
   const faqs = [
@@ -69,7 +74,7 @@ export function ProductTemplate({ hub }: { hub: ProductHub }) {
       
       <h1>{product.name}</h1>
       <p className="lede">
-        {product.blurb || `${product.brand} ${product.name}: Comprehensive product details, verified technical specifications, in-depth strengths and limitations, and buyer guidance.`}
+        {product.blurb || `${displayName}: Comprehensive product details, verified technical specifications, in-depth strengths and limitations, and buyer guidance.`}
       </p>
       
       <div className="byline">
@@ -258,7 +263,7 @@ export function ProductTemplate({ hub }: { hub: ProductHub }) {
         This independent product research is compiled from manufacturer manuals, independent lab reports, and verified owner feedback. We never accept payment for product rankings.
       </p>
 
-      <JsonLd data={[productSchema, faqSchema]} />
+      <JsonLd data={[articleSchema, faqSchema]} />
     </article>
   );
 }

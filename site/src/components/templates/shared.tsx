@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { departmentOf, getPage, TYPE_LABEL } from "@/lib/content";
+import { departmentOf, getCategoryMeta, getPage, TYPE_LABEL } from "@/lib/content";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { productImage } from "@/lib/affiliate";
 import type { Page, Product } from "@/lib/types";
@@ -11,7 +11,7 @@ export function crumbsFor(page: Page): Crumb[] {
   if (dept && page.type !== "department") items.push({ name: dept.title, href: `/${dept.slug}` });
   if (page.category && page.type !== "category") {
     const cat = getPage(page.category);
-    if (cat) items.push({ name: cat.h1, href: `/${cat.slug}` });
+    if (cat) items.push({ name: getCategoryMeta(cat.slug)?.title ?? cat.h1, href: `/${cat.slug}` });
   }
   items.push({ name: page.h1 });
   return items;
