@@ -6,6 +6,12 @@ export const dynamic = "force-static";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/search?"] }],
-    sitemap: absoluteUrl("/sitemap.xml"),
+    // /sitemap.xml is a sitemap index (guides / categories / reviews).
+    sitemap: [
+      absoluteUrl("/sitemap.xml"),
+      absoluteUrl("/sitemap-guides.xml"),
+      absoluteUrl("/sitemap-categories.xml"),
+      absoluteUrl("/sitemap-reviews.xml"),
+    ],
   };
 }
