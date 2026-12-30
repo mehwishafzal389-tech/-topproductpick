@@ -1,0 +1,10 @@
+# Duplicate product reviews consolidated 2026-12-30 (SEO audit).
+# Keep in sync with PAGE_REDIRECTS in site/src/lib/canonical.ts.
+# NOTE: _redirects matches paths only, never hostnames — www -> apex and
+# http -> https cannot be expressed here; those are Cloudflare zone rules
+# (Single Redirect + Always Use HTTPS), not repo files.
+/jura-e8-chrome-automatic-espresso-machine-review /jura-e8-automatic-espresso-machine-review 301
+/nespresso-essenza-mini-original-espresso-machine-by-breville-review /nespresso-essenza-mini-review 301
+/breville-bambino-plus-espresso-machine /breville-bambino-plus-review 301
+/irobot-roomba-i3-evo-self-emptying-overview /irobot-roomba-i3-evo-self-emptying-review 301
+/ecovacs-deebot-n8-pro-overview /ecovacs-deebot-n8-pro-review 301
